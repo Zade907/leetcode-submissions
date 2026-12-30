@@ -1,15 +1,16 @@
 class Solution:
-    def removeDuplicates(self, nums: List[int]) -> int:
+    def removeDuplicates(self, nums: list[int]) -> int:
+        1,1,2
+        i = 0 
         n = len(nums)
-        if n == 1:
-            return 1
-        l,r = 0,1
-        while r < n:
-            if nums[l] == nums[r]:
-                r += 1
-            else:
-                l += 1 
-                nums[l] = nums[r] 
-                r += 1
-        return l + 1
+        j = 1 
+        while j < n:
+            if nums[i] == nums[j]:
+                j += 1
+                continue
+            nums[i + 1], nums[j] = nums[j], nums[i + 1]
+            i += 1
+            j += 1
+        print(nums)
+        return i + 1
 
