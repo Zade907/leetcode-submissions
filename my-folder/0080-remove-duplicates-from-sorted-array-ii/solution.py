@@ -1,9 +1,10 @@
 class Solution:
-    def removeDuplicates(self, nums: List[int]) -> int:
-        slow = 2
-        for fast in range(2, len(nums)):
-            if nums[fast] != nums[slow - 2]:
-                nums[slow] = nums[fast]
-                slow += 1
-        return slow
-
+    def removeDuplicates(self, nums: list[int]) -> int:
+        n = len(nums)
+        i = 2
+        for j in range(2,n):
+            if nums[j] != nums[i - 2]:
+                nums[i] = nums[j]
+                i += 1
+        print(nums)
+        return i
